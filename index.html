@@ -248,17 +248,17 @@
         <p data-i18n="Auto import your trades from your broker or platform.">Auto import your trades from your broker or platform.</p>
         <form id="handleImportForm" class="import-form">
             <div class="form-group">
-                <label data-i18n="Broker">Broker</label>
-                <select class="broker-select">
+                <label for="import-broker" data-i18n="Broker">Broker</label>
+                <select id="import-broker" class="broker-select">
                     <option value="ib" data-i18n="Interactive Brokers">Interactive Brokers</option>
                 </select>
             </div>
             <div class="form-group">
-                <label><span data-i18n="Flex Token">Flex Token</span> <span style="color: red;" data-i18n="required">required</span></label>
+                <label for="flexToken"><span data-i18n="Flex Token">Flex Token</span> <span style="color: red;" data-i18n="required">required</span></label>
                 <input type="password" id="flexToken" required="">
             </div>
             <div class="form-group">
-                <label><span data-i18n="Report Id">Report Id</span> <span style="color: red;" data-i18n="required">required</span></label>
+                <label for="reportId"><span data-i18n="Report Id">Report Id</span> <span style="color: red;" data-i18n="required">required</span></label>
                 <input type="text" id="reportId" required="">
             </div>
             <div class="form-group">
