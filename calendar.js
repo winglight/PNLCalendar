@@ -62,7 +62,22 @@ export function renderCalendar() {
             const select = () => selectCalendarDay(dateStr);
             dayDiv.addEventListener('click', select);
             dayDiv.addEventListener('keydown', event => {
-                if (event.target === dayDiv && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); select(); }
+                if (event.target !== dayDiv || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    select();
+                    return;
+                }
+                const delta = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
+                if (!delta) return;
+                event.preventDefault();
+                const days = Array.from(calendar.querySelectorAll('.calendar-day'));
+                for (let i = days.indexOf(dayDiv) + delta; days[i]; i += delta) {
+                    if (days[i].getClientRects().length) {
+                        days[i].focus();
+                        break;
+                    }
+                }
             });
             addLogButtonToCalendarDay(dayDiv, new Date(date));
         } else {
